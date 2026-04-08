@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Black Edge Barbershop – Barbería premium en Huánuco. Cortes de precisión, estilo y exclusividad." />
+  <meta name="author" content="NexvoraSystems" />
+  <title>Black Edge Barbershop – Huánuco</title>
+
+  <!-- ─── FUENTES ───
+       Bebas Neue : display agresivo y editorial
+       DM Sans    : cuerpo limpio y moderno
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ─── CURSOR PERSONALIZADO ───
+       Dos círculos: el externo sigue al ratón con retraso (JS)
+       el interno sigue exacto. Solo visible en desktop.
+  -->
+  <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
+  <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+       Fijo, transparente al inicio → sólido al hacer scroll
+  ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="#inicio" class="nav-logo" aria-label="Ir al inicio">
+      BLACK<span>EDGE</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+
+    <!-- CTA principal del nav -->
+    <a href="#reservas" class="btn btn--red nav-cta">Reservar Cita</a>
+
+    <!-- Botón hamburger para móvil -->
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO
+       Imagen de fondo fullscreen, título enorme,
+       badges de credibilidad y scroll indicator
+  ═══════════════════════════════════════ -->
+  <section class="hero" id="inicio">
+
+    <!-- Imagen de fondo: cambia src en img/hero.jpg cuando tengas la foto real -->
+    <div class="hero__bg" role="img" aria-label="Barbería Black Edge"></div>
+
+    <!-- Línea decorativa vertical izquierda -->
+    <div class="hero__line" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="hero__pretitle">✦ Barbería Premium · Huánuco</p>
+      <h1 class="hero__title">
+        ESTILO<br>
+        <em>SIN</em><br>
+        LÍMITES
+      </h1>
+      <p class="hero__desc">
+        Cortes de precisión, perfilados perfectos y experiencias que te hacen
+        volver. Black Edge es más que una barbería — es tu ritual semanal.
+      </p>
+      <div class="hero__btns">
+        <a href="#reservas" class="btn btn--red">Reservar Ahora</a>
+        <a href="#servicios" class="btn btn--ghost">Ver Servicios</a>
+      </div>
+    </div>
+
+    <!-- Badges flotantes lado derecho -->
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-target="800">0</span><span class="hero__stat-sym">+</span>
+        <span class="hero__stat-lbl">Clientes satisfechos</span>
+      </div>
+      <div class="hero__stat-divider" aria-hidden="true"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-target="5">0</span><span class="hero__stat-sym">★</span>
+        <span class="hero__stat-lbl">Valoración Google</span>
+      </div>
+      <div class="hero__stat-divider" aria-hidden="true"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-target="8">0</span><span class="hero__stat-sym">+</span>
+        <span class="hero__stat-lbl">Años de experiencia</span>
+      </div>
+    </div>
+
+    <!-- Scroll indicator animado -->
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-text">Scroll</span>
+      <div class="hero__scroll-bar"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FRANJA MARQUEE
+       Texto desplazante con palabras clave de la marca.
+       Genera impacto visual sin esfuerzo cognitivo.
+  ═══════════════════════════════════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>CORTE PREMIUM</span>
+      <span class="marquee__dot">✦</span>
+      <span>PERFILADO PERFECTO</span>
+      <span class="marquee__dot">✦</span>
+      <span>BARBA A NAVAJAZO</span>
+      <span class="marquee__dot">✦</span>
+      <span>ESTILO EXCLUSIVO</span>
+      <span class="marquee__dot">✦</span>
+      <span>BLACK EDGE HUÁNUCO</span>
+      <span class="marquee__dot">✦</span>
+      <span>CORTE PREMIUM</span>
+      <span class="marquee__dot">✦</span>
+      <span>PERFILADO PERFECTO</span>
+      <span class="marquee__dot">✦</span>
+      <span>BARBA A NAVAJAZO</span>
+      <span class="marquee__dot">✦</span>
+      <span>ESTILO EXCLUSIVO</span>
+      <span class="marquee__dot">✦</span>
+      <span>BLACK EDGE HUÁNUCO</span>
+      <span class="marquee__dot">✦</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       NOSOTROS
+       Imagen + texto + chip de años + stats
+  ═══════════════════════════════════════ -->
+  <section class="about" id="nosotros">
+
+    <div class="about__img-wrap">
+      <!--
+        IMAGEN LOCAL: img/about.jpg
+        PROMPT IA: "Professional barbershop interior, dark walls, leather barber chairs,
+        vintage mirrors with warm Edison bulbs, tools on marble counter, moody cinematic
+        lighting, no people, luxury establishment feel, wide angle shot"
+      -->
+      <img
+        src="img/about.jpg"
+        onerror="this.src='https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=85&auto=format&fit=crop'"
+        alt="Interior de Black Edge Barbershop"
+        loading="lazy"
+      />
+      <!-- Chip flotante de años -->
+      <div class="about__chip">
+        <span class="about__chip-num">8</span>
+        <span class="about__chip-lbl">años<br>de arte</span>
+      </div>
+    </div>
+
+    <div class="about__text">
+      <p class="section-tag">✦ Quiénes Somos</p>
+      <h2 class="section-title">Donde el corte se<br>convierte en <em>arte</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">
+        Black Edge nació en Huánuco con una sola obsesión: que cada cliente salga
+        sintiéndose diferente. No somos una barbería más — somos un espacio donde
+        el detalle lo es todo y el tiempo que pasas aquí vale cada sol que inviertes.
+      </p>
+      <p class="section-desc section-desc--mt">
+        Nuestros barberos se capacitan constantemente en técnicas internacionales.
+        Usamos productos premium y nuestras herramientas se esterilizan entre cada cliente.
+        Porque la excelencia no es opcional — es nuestra norma.
+      </p>
+      <!-- Listado de valores rápidos -->
+      <ul class="about__perks">
+        <li class="about__perk">
+          <span class="about__perk-icon">✓</span>
+          <span>Productos premium importados</span>
+        </li>
+        <li class="about__perk">
+          <span class="about__perk-icon">✓</span>
+          <span>Herramientas esterilizadas por cliente</span>
+        </li>
+        <li class="about__perk">
+          <span class="about__perk-icon">✓</span>
+          <span>Barberos certificados internacionalmente</span>
+        </li>
+        <li class="about__perk">
+          <span class="about__perk-icon">✓</span>
+          <span>Ambiente premium sin esperas</span>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SERVICIOS
+       Cards con reveal de precio y descripción al hover.
+       Efecto magnético en desktop (JS).
+  ═══════════════════════════════════════ -->
+  <section class="servicios" id="servicios">
+
+    <div class="servicios__header">
+      <p class="section-tag section-tag--light">✦ Lo Que Hacemos</p>
+      <h2 class="section-title section-title--light">Nuestros <em>servicios</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="servicios__grid">
+
+      <!-- Tarjeta de servicio:
+           Cada una tiene imagen, nombre, descripción y precio.
+           Al hover la imagen hace zoom y el overlay sube con el precio.
+      -->
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-corte.jpg
+          PROMPT IA: "Close-up of professional barber cutting hair with scissors,
+          dark moody background, dramatic side lighting, bokeh, black and white
+          with slight warm tone, editorial style"
+        -->
+        <img
+          src="img/servicio-corte.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=85&auto=format&fit=crop'"
+          alt="Corte clásico"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Corte Clásico</h3>
+          <p class="service-card__desc">Corte preciso adaptado a tu estructura facial. Incluye lavado y peinado final.</p>
+          <span class="service-card__price">S/ 25</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+        <div class="service-card__tag">Popular</div>
+      </article>
+
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-barba.jpg
+          PROMPT IA: "Barber shaping beard with straight razor on male client,
+          close-up detail shot, dark studio lighting, premium barbershop,
+          warm tones, high contrast"
+        -->
+        <img
+          src="img/servicio-barba.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=85&auto=format&fit=crop'"
+          alt="Arreglo de barba"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Barba a Navaja</h3>
+          <p class="service-card__desc">Perfilado con navaja caliente, aceites esenciales y toalla caliente. El ritual completo.</p>
+          <span class="service-card__price">S/ 20</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-combo.jpg
+          PROMPT IA: "Barber finishing haircut and beard grooming on confident
+          male client, premium barbershop setting, warm moody lighting,
+          leather chair, professional atmosphere"
+        -->
+        <img
+          src="img/servicio-combo.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85&auto=format&fit=crop'"
+          alt="Combo completo"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Combo Premium</h3>
+          <p class="service-card__desc">Corte + barba + hidratación facial. La experiencia completa Black Edge a precio especial.</p>
+          <span class="service-card__price">S/ 40</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+        <div class="service-card__tag service-card__tag--gold">Oferta</div>
+      </article>
+
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-fade.jpg
+          PROMPT IA: "Perfect skin fade haircut detail, gradient from skin to hair,
+          professional barbershop, dramatic studio lighting, sharp clean lines,
+          black background"
+        -->
+        <img
+          src="img/servicio-fade.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=85&auto=format&fit=crop'"
+          alt="Fade degradado"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Fade / Degradado</h3>
+          <p class="service-card__desc">Degradado skin fade o mid fade ejecutado con maquinilla y tijera. Perfección garantizada.</p>
+          <span class="service-card__price">S/ 30</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-facial.jpg
+          PROMPT IA: "Man receiving facial treatment with hot towel at luxury
+          barbershop, relaxed expression, warm soft lighting, skincare products
+          nearby, professional setting"
+        -->
+        <img
+          src="img/servicio-facial.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85&auto=format&fit=crop'"
+          alt="Tratamiento facial"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Facial Premium</h3>
+          <p class="service-card__desc">Limpieza profunda, hidratación y masaje facial con productos de línea premium importada.</p>
+          <span class="service-card__price">S/ 35</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <!--
+          IMAGEN LOCAL: img/servicio-nino.jpg
+          PROMPT IA: "Barber cutting young boy's hair in a modern barbershop,
+          child smiling in barber chair, warm lighting, professional and
+          friendly atmosphere"
+        -->
+        <img
+          src="img/servicio-nino.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=85&auto=format&fit=crop'"
+          alt="Corte infantil"
+          loading="lazy"
+          class="service-card__img"
+        />
+        <div class="service-card__overlay">
+          <h3 class="service-card__name">Corte Infantil</h3>
+          <p class="service-card__desc">Para los peques de la casa. Paciencia, dulzura y el mejor corte para que luzcan increíbles.</p>
+          <span class="service-card__price">S/ 15</span>
+          <a href="#reservas" class="btn btn--red btn--sm">Reservar</a>
+        </div>
+      </article>
+
+    </div><!-- /servicios__grid -->
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       GALERÍA
+       Mosaico asimétrico con lightbox al hacer clic (JS)
+  ═══════════════════════════════════════ -->
+  <section class="galeria" id="galeria">
+
+    <div class="galeria__header">
+      <p class="section-tag">✦ Nuestro Trabajo</p>
+      <h2 class="section-title">El resultado <em>habla</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="galeria__grid">
+      <!--
+        IMAGEN LOCAL: img/galeria-1.jpg (grande, antes/después)
+        PROMPT IA: "Before and after split photo of professional haircut at barbershop,
+        left side messy hair, right side clean sharp fade, dark background,
+        dramatic lighting, high contrast"
+      -->
+      <div class="galeria__item galeria__item--tall" data-index="0">
+        <img
+          src="img/galeria-1.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=85&auto=format&fit=crop'"
+          alt="Corte profesional resultado final"
+          loading="lazy"
+        />
+        <div class="galeria__hover"><span>Ver</span></div>
+      </div>
+
+      <!--
+        IMAGEN LOCAL: img/galeria-2.jpg
+        PROMPT IA: "Top down view of barber tools on dark marble surface —
+        scissors, razor, comb, clippers arranged artistically, moody lighting"
+      -->
+      <div class="galeria__item" data-index="1">
+        <img
+          src="img/galeria-2.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500&q=85&auto=format&fit=crop'"
+          alt="Herramientas de barbero"
+          loading="lazy"
+        />
+        <div class="galeria__hover"><span>Ver</span></div>
+      </div>
+
+      <!--
+        IMAGEN LOCAL: img/galeria-3.jpg
+        PROMPT IA: "Satisfied male client checking his new haircut in barbershop
+        mirror, smiling, confident expression, premium barbershop interior,
+        warm Edison bulbs lighting"
+      -->
+      <div class="galeria__item" data-index="2">
+        <img
+          src="img/galeria-3.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500&q=85&auto=format&fit=crop'"
+          alt="Cliente satisfecho con su corte"
+          loading="lazy"
+        />
+        <div class="galeria__hover"><span>Ver</span></div>
+      </div>
+
+      <!--
+        IMAGEN LOCAL: img/galeria-4.jpg
+        PROMPT IA: "Perfect beard lineup and fade haircut on dark skin male model,
+        clean sharp lines, studio black background, dramatic moody lighting,
+        high end barbershop"
+      -->
+      <div class="galeria__item galeria__item--wide" data-index="3">
+        <img
+          src="img/galeria-4.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=85&auto=format&fit=crop'"
+          alt="Corte fade degradado perfecto"
+          loading="lazy"
+        />
+        <div class="galeria__hover"><span>Ver</span></div>
+      </div>
+
+      <!--
+        IMAGEN LOCAL: img/galeria-5.jpg
+        PROMPT IA: "Barbershop ambiance at night, neon sign glowing,
+        leather chairs, vintage barber poles, warm atmospheric light,
+        nobody inside, cinematic mood"
+      -->
+      <div class="galeria__item" data-index="4">
+        <img
+          src="img/galeria-5.jpg"
+          onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=85&auto=format&fit=crop'"
+          alt="Interior Black Edge Barbershop"
+          loading="lazy"
+        />
+        <div class="galeria__hover"><span>Ver</span></div>
+      </div>
+
+    </div><!-- /galeria__grid -->
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       EQUIPO
+       Cards de barberos con redes sociales
+  ═══════════════════════════════════════ -->
+  <section class="equipo" id="equipo">
+
+    <div class="equipo__header">
+      <p class="section-tag section-tag--light">✦ Los Artistas</p>
+      <h2 class="section-title section-title--light">Conoce a tu <em>barbero</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc section-desc--light">
+        Cada uno es un especialista. Elige al tuyo y reserva tu cita directamente.
+      </p>
+    </div>
+
+    <div class="equipo__grid">
+
+      <article class="barber-card">
+        <!--
+          IMAGEN LOCAL: img/barbero-1.jpg
+          PROMPT IA: "Professional portrait of a young Latin male barber in his 30s,
+          wearing black apron, arms crossed, confident expression, dark studio
+          background with dramatic side lighting, professional headshot style"
+        -->
+        <div class="barber-card__img-wrap">
+          <img
+            src="img/barbero-1.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=85&auto=format&fit=crop'"
+            alt="Miguel Sánchez – Barbero senior"
+            loading="lazy"
+          />
+        </div>
+        <div class="barber-card__body">
+          <h3 class="barber-card__name">Miguel Sánchez</h3>
+          <p class="barber-card__role">Barbero Senior · Fundador</p>
+          <p class="barber-card__bio">8 años de experiencia. Especialista en fades y diseños geométricos. Certificado en Lima y Bogotá.</p>
+          <a href="https://wa.me/51962345679?text=Hola%20Miguel,%20quiero%20reservar%20una%20cita" class="barber-card__wa" target="_blank" rel="noopener">
+            Reservar con Miguel
+          </a>
+        </div>
+      </article>
+
+      <article class="barber-card">
+        <!--
+          IMAGEN LOCAL: img/barbero-2.jpg
+          PROMPT IA: "Professional portrait of a Latin male barber in his late 20s,
+          modern fade haircut himself, black uniform, relaxed smile,
+          dark bokeh background, studio photography"
+        -->
+        <div class="barber-card__img-wrap">
+          <img
+            src="img/barbero-2.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=85&auto=format&fit=crop'"
+            alt="Rodrigo Espinoza – Barbero especialista"
+            loading="lazy"
+          />
+        </div>
+        <div class="barber-card__body">
+          <h3 class="barber-card__name">Rodrigo Espinoza</h3>
+          <p class="barber-card__role">Especialista en Barbas</p>
+          <p class="barber-card__bio">5 años perfeccionando el arte de la navaja. Experto en barba clásica, degradado y diseños a navaja.</p>
+          <a href="https://wa.me/51962345680?text=Hola%20Rodrigo,%20quiero%20reservar%20una%20cita" class="barber-card__wa" target="_blank" rel="noopener">
+            Reservar con Rodrigo
+          </a>
+        </div>
+      </article>
+
+      <article class="barber-card">
+        <!--
+          IMAGEN LOCAL: img/barbero-3.jpg
+          PROMPT IA: "Professional portrait of a young Latin barber in his mid 20s,
+          stylish haircut, black apron with scissors in pocket,
+          serious focused expression, dark background, cinematic portrait"
+        -->
+        <div class="barber-card__img-wrap">
+          <img
+            src="img/barbero-3.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=85&auto=format&fit=crop'"
+            alt="Erick Torres – Barbero"
+            loading="lazy"
+          />
+        </div>
+        <div class="barber-card__body">
+          <h3 class="barber-card__name">Erick Torres</h3>
+          <p class="barber-card__role">Cortes Clásicos & Modernos</p>
+          <p class="barber-card__bio">3 años de carrera meteórica. Especialidad en cortes texturizados y looks para eventos especiales.</p>
+          <a href="https://wa.me/51962345681?text=Hola%20Erick,%20quiero%20reservar%20una%20cita" class="barber-card__wa" target="_blank" rel="noopener">
+            Reservar con Erick
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /equipo__grid -->
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIOS
+       Slider controlado por botones
+  ═══════════════════════════════════════ -->
+  <section class="testimonios" id="testimonios">
+
+    <div class="testimonios__header">
+      <p class="section-tag">✦ Lo Que Dicen</p>
+      <h2 class="section-title">Clientes que <em>volvieron</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Slider de testimonios -->
+    <div class="slider" id="testimonioSlider">
+
+      <div class="slider__track" id="sliderTrack">
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 estrellas">★★★★★</div>
+          <p class="testi-text">"Llevo 3 años viniendo a Black Edge y no cambiaría a Miguel por nada. El fade que me hace es perfecto, siempre igual. Aquí entiendo por qué la gente es fiel a su barbero."</p>
+          <div class="testi-author">
+            <!--
+              IMAGEN LOCAL: img/cliente-1.jpg
+              PROMPT IA: "Professional headshot portrait of a satisfied Peruvian
+              male customer in his 30s, natural smile, casual shirt,
+              soft neutral background, 80x80px circle crop"
+            -->
+            <img
+              src="img/cliente-1.jpg"
+              onerror="this.src='https://i.pravatar.cc/80?img=11'"
+              alt="Carlos V."
+              class="testi-avatar"
+              loading="lazy"
+            />
+            <div>
+              <p class="testi-name">Carlos V.</p>
+              <p class="testi-origin">Huánuco · Cliente desde 2021</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 estrellas">★★★★★</div>
+          <p class="testi-text">"Vine por primera vez antes de mi boda y quedé impresionado. El combo premium es una locura — corte, barba e hidratación por S/40. El día más especial de mi vida empezó aquí."</p>
+          <div class="testi-author">
+            <img
+              src="img/cliente-2.jpg"
+              onerror="this.src='https://i.pravatar.cc/80?img=52'"
+              alt="Andrés M."
+              class="testi-avatar"
+              loading="lazy"
+            />
+            <div>
+              <p class="testi-name">Andrés M.</p>
+              <p class="testi-origin">Tingo María · Cliente desde 2022</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-stars" aria-label="5 estrellas">★★★★★</div>
+          <p class="testi-text">"Traje a mi hijo de 8 años y fue una experiencia increíble. Rodrigo tuvo mucha paciencia y el resultado fue espectacular. El niño salió feliz y yo también."</p>
+          <div class="testi-author">
+            <img
+              src="img/cliente-3.jpg"
+              onerror="this.src='https://i.pravatar.cc/80?img=35'"
+              alt="Héctor R."
+              class="testi-avatar"
+              loading="lazy"
+            />
+            <div>
+              <p class="testi-name">Héctor R.</p>
+              <p class="testi-origin">Huánuco · Cliente desde 2023</p>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /slider__track -->
+
+      <!-- Controles del slider -->
+      <div class="slider__controls">
+        <button class="slider__btn slider__btn--prev" id="sliderPrev" aria-label="Testimonio anterior">←</button>
+        <div class="slider__dots" id="sliderDots">
+          <button class="slider__dot slider__dot--active" data-index="0" aria-label="Testimonio 1"></button>
+          <button class="slider__dot" data-index="1" aria-label="Testimonio 2"></button>
+          <button class="slider__dot" data-index="2" aria-label="Testimonio 3"></button>
+        </div>
+        <button class="slider__btn slider__btn--next" id="sliderNext" aria-label="Testimonio siguiente">→</button>
+      </div>
+
+    </div><!-- /slider -->
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       UBICACIÓN
+       Info de contacto + mapa embed de Google
+  ═══════════════════════════════════════ -->
+  <section class="ubicacion" id="ubicacion">
+
+    <div class="ubicacion__info">
+      <p class="section-tag section-tag--light">✦ Encuéntranos</p>
+      <h2 class="section-title section-title--light">Estamos en <em>Huánuco</em></h2>
+      <div class="divider"></div>
+
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">📍</div>
+        <div>
+          <p class="info-label">Dirección</p>
+          <p class="info-text">Jr. 28 de Julio 312, Huánuco Centro<br>Huánuco, Perú</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">🕐</div>
+        <div>
+          <p class="info-label">Horario</p>
+          <p class="info-text">Lunes a Sábado: 9:00am – 8:00pm<br>Domingo: 10:00am – 4:00pm</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">📞</div>
+        <div>
+          <p class="info-label">Contacto</p>
+          <p class="info-text">+51 962 345 679<br>blackedge.huanuco@gmail.com</p>
+        </div>
+      </div>
+
+      <a href="https://wa.me/51962345679" class="btn btn--whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.554 4.103 1.524 5.828L.057 23.704a.75.75 0 0 0 .924.924l5.875-1.467A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.498-5.197-1.367l-.373-.217-3.867.965.982-3.8-.236-.388A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <div class="ubicacion__mapa">
+      <!--
+        MAPA: reemplaza el src con el embed real de Google Maps
+        cuando tengas la dirección exacta del negocio.
+        Ve a maps.google.com → busca dirección → Compartir → Insertar mapa → copia el src
+      -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.5!2d-76.2422!3d-9.9306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTUnNTAuMiJTIDc2wrAxNCczOS45Ilc!5e0!3m2!1ses!2spe!4v1"
+        title="Ubicación Black Edge Barbershop en Huánuco"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       RESERVAS
+       Formulario de cita + resumen de precios
+  ═══════════════════════════════════════ -->
+  <section class="reservas" id="reservas">
+
+    <div class="reservas__header">
+      <p class="section-tag section-tag--light">✦ Tu Cita</p>
+      <h2 class="section-title section-title--light">Reserva tu <em>cita</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc section-desc--light">
+        Confirma en menos de 1 hora. Sin esperas, sin sorpresas.
+      </p>
+    </div>
+
+    <div class="reservas__inner">
+
+      <!-- Formulario -->
+      <form class="reservas__form" id="reservaForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+51 900 000 000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="barbero">Elige tu barbero</label>
+            <select id="barbero" name="barbero" required>
+              <option value="">Seleccionar</option>
+              <option>Miguel Sánchez</option>
+              <option>Rodrigo Espinoza</option>
+              <option>Erick Torres</option>
+              <option>Sin preferencia</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Seleccionar</option>
+              <option>Corte Clásico – S/ 25</option>
+              <option>Barba a Navaja – S/ 20</option>
+              <option>Combo Premium – S/ 40</option>
+              <option>Fade / Degradado – S/ 30</option>
+              <option>Facial Premium – S/ 35</option>
+              <option>Corte Infantil – S/ 15</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required />
+          </div>
+
+          <div class="form-group">
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="">Seleccionar</option>
+              <option>9:00 am</option>
+              <option>10:00 am</option>
+              <option>11:00 am</option>
+              <option>12:00 pm</option>
+              <option>2:00 pm</option>
+              <option>3:00 pm</option>
+              <option>4:00 pm</option>
+              <option>5:00 pm</option>
+              <option>6:00 pm</option>
+              <option>7:00 pm</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="notas">Notas adicionales (opcional)</label>
+            <textarea id="notas" name="notas" placeholder="Diseño específico, referencia de foto, petición especial..."></textarea>
+          </div>
+
+          <div class="form-group form-group--full">
+            <button type="submit" class="btn btn--red btn--block">Confirmar Cita</button>
+          </div>
+
+        </div>
+      </form>
+
+      <!-- Panel de precios rápido -->
+      <aside class="precio-panel">
+        <h3>Lista de Precios</h3>
+        <ul class="precio-list">
+          <li class="precio-item">
+            <span class="precio-nombre">Corte Clásico</span>
+            <span class="precio-valor">S/ 25</span>
+          </li>
+          <li class="precio-item">
+            <span class="precio-nombre">Barba a Navaja</span>
+            <span class="precio-valor">S/ 20</span>
+          </li>
+          <li class="precio-item precio-item--highlight">
+            <span class="precio-nombre">Combo Premium ★</span>
+            <span class="precio-valor">S/ 40</span>
+          </li>
+          <li class="precio-item">
+            <span class="precio-nombre">Fade / Degradado</span>
+            <span class="precio-valor">S/ 30</span>
+          </li>
+          <li class="precio-item">
+            <span class="precio-nombre">Facial Premium</span>
+            <span class="precio-valor">S/ 35</span>
+          </li>
+          <li class="precio-item">
+            <span class="precio-nombre">Corte Infantil</span>
+            <span class="precio-valor">S/ 15</span>
+          </li>
+        </ul>
+
+        <div class="precio-horario">
+          <p class="precio-horario-titulo">Horario de atención</p>
+          <p>Lun – Sáb: 9am – 8pm</p>
+          <p>Domingo: 10am – 4pm</p>
+        </div>
+
+        <a
+          href="https://wa.me/51962345679?text=Hola,%20quiero%20reservar%20una%20cita%20en%20Black%20Edge"
+          class="btn btn--whatsapp"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.554 4.103 1.524 5.828L.057 23.704a.75.75 0 0 0 .924.924l5.875-1.467A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.498-5.197-1.367l-.373-.217-3.867.965.982-3.8-.236-.388A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          Reservar por WhatsApp
+        </a>
+      </aside>
+
+    </div><!-- /reservas__inner -->
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <div class="footer__brand">
+        <span class="nav-logo">BLACK<span>EDGE</span></span>
+        <p>Barbería premium en el corazón de Huánuco. Donde cada corte es una obra de arte.</p>
+        <!-- Redes sociales -->
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram de Black Edge" class="social-icon">IG</a>
+          <a href="#" aria-label="Facebook de Black Edge" class="social-icon">FB</a>
+          <a href="https://wa.me/51962345679" aria-label="WhatsApp de Black Edge" class="social-icon">WA</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+51962345679">+51 962 345 679</a></li>
+          <li><a href="mailto:blackedge.huanuco@gmail.com">blackedge.huanuco@gmail.com</a></li>
+          <li><a href="#ubicacion">Jr. 28 de Julio 312, Huánuco</a></li>
+          <li><a href="#">@blackedge.huanuco</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2025 Black Edge Barbershop. Todos los derechos reservados.</p>
+      <p>Diseño web por <a href="#">NexvoraSystems</a></p>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════
+       LIGHTBOX (modal para galería)
+       Se abre al hacer clic en imagen de galería
+  ═══════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar">✕</button>
+    <button class="lightbox__prev" id="lightboxPrev" aria-label="Anterior">←</button>
+    <button class="lightbox__next" id="lightboxNext" aria-label="Siguiente">→</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+  </div>
+  <div class="lightbox__backdrop" id="lightboxBackdrop" hidden></div>
+
+
+  <!-- Script al final del body según buenas prácticas -->
+  <script src="js/main.js"></script>
+</body>
+</html>
