@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initSlider();
   initLightbox();
+  initServiceModal();
   initReservaForm();
   initMinDate();
 });
@@ -299,20 +300,33 @@ function initLightbox() {
   const lbImg      = document.getElementById('lightboxImg');
   if (!lightbox || !backdrop || !lbImg) return;
 
-  // Recopilar todas las imágenes de galería
+  // Recopilar todos los items de galería
   const galeriaItems = document.querySelectorAll('.galeria__item');
-  const images = Array.from(galeriaItems).map(item => {
-    const img = item.querySelector('img');
-    return { src: img ? img.src : '', alt: img ? img.alt : '' };
-  });
+  if (!galeriaItems.length) return;
 
   let currentIndex = 0;
+
+  // Leer la imagen en tiempo real (por si hubo fallback onerror)
+  const getImage = (index) => {
+    const item = galeriaItems[index];
+    const img = item ? item.querySelector('img') : null;
+    return {
+      src: img ? img.currentSrc || img.src : '',
+      alt: img ? img.alt : ''
+    };
+  };
+
+  // Mostrar imagen en el lightbox
+  const showImage = () => {
+    const data = getImage(currentIndex);
+    lbImg.src = data.src;
+    lbImg.alt = data.alt;
+  };
 
   // Abrir lightbox
   const openLightbox = (index) => {
     currentIndex = index;
-    lbImg.src = images[currentIndex].src;
-    lbImg.alt = images[currentIndex].alt;
+    showImage();
     lightbox.hidden  = false;
     backdrop.hidden  = false;
     document.body.style.overflow = 'hidden';
@@ -328,14 +342,12 @@ function initLightbox() {
 
   // Navegación
   const showPrev = () => {
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
-    lbImg.src = images[currentIndex].src;
-    lbImg.alt = images[currentIndex].alt;
+    currentIndex = (currentIndex - 1 + galeriaItems.length) % galeriaItems.length;
+    showImage();
   };
   const showNext = () => {
-    currentIndex = (currentIndex + 1) % images.length;
-    lbImg.src = images[currentIndex].src;
-    lbImg.alt = images[currentIndex].alt;
+    currentIndex = (currentIndex + 1) % galeriaItems.length;
+    showImage();
   };
 
   // Listeners de apertura
@@ -355,6 +367,94 @@ function initLightbox() {
     if (e.key === 'Escape')     closeLightbox();
     if (e.key === 'ArrowLeft')  showPrev();
     if (e.key === 'ArrowRight') showNext();
+  });
+}
+
+
+/* ══════════════════════════════════════════
+   07.5 MODAL DE SERVICIO
+   Al hacer clic en una tarjeta de servicio,
+   abre un modal con info detallada.
+   El botón "Reservar" de la tarjeta sigue
+   llevando a #reservas sin abrir el modal.
+══════════════════════════════════════════ */
+function initServiceModal() {
+  const modal         = document.getElementById('serviceModal');
+  const backdrop      = document.getElementById('serviceModalBackdrop');
+  const closeBtn      = document.getElementById('serviceModalClose');
+  const modalImg      = document.getElementById('serviceModalImg');
+  const modalTitle    = document.getElementById('serviceModalTitle');
+  const modalDesc     = document.getElementById('serviceModalDesc');
+  const modalPrice    = document.getElementById('serviceModalPrice');
+  const modalPriceMt  = document.getElementById('serviceModalPrecioMeta');
+  const modalDur      = document.getElementById('serviceModalDuracion');
+  const modalIncluye  = document.getElementById('serviceModalIncluye');
+
+  if (!modal || !backdrop) return;
+
+  const cards = document.querySelectorAll('.service-card');
+  if (!cards.length) return;
+
+  // Abrir modal con la info de la tarjeta
+  const openModal = (card) => {
+    const nombre      = card.dataset.nombre      || 'Servicio';
+    const precio      = card.dataset.precio      || 'S/ --';
+    const duracion    = card.dataset.duracion    || '-- min';
+    const img         = card.dataset.img         || '';
+    const descripcion = card.dataset.descripcion || '';
+    const incluyeStr  = card.dataset.incluye     || '';
+
+    modalImg.src        = img;
+    modalImg.alt        = nombre;
+    modalTitle.textContent   = nombre;
+    modalDesc.textContent    = descripcion;
+    modalPrice.textContent   = precio;
+    modalPriceMt.textContent = precio;
+    modalDur.textContent     = duracion;
+
+    // Lista "Qué incluye" separada por |
+    modalIncluye.innerHTML = '';
+    incluyeStr.split('|').forEach(item => {
+      const txt = item.trim();
+      if (!txt) return;
+      const li = document.createElement('li');
+      li.textContent = txt;
+      modalIncluye.appendChild(li);
+    });
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Cerrar modal
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  // Click en la tarjeta → abrir modal
+  // (pero si hacen clic en un enlace/botón, dejamos que navegue normal)
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Si el clic fue en un <a> o <button>, no abrir modal (dejar navegar)
+      if (e.target.closest('a, button')) return;
+      openModal(card);
+    });
+  });
+
+  // Cierre del modal
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  // Si clickean el botón "Reservar Cita" dentro del modal, cerrar y dejar que navegue
+  const reservarBtn = document.getElementById('serviceModalReservar');
+  reservarBtn?.addEventListener('click', () => {
+    closeModal();
+  });
+
+  // Escape cierra el modal
+  document.addEventListener('keydown', (e) => {
+    if (!modal.hidden && e.key === 'Escape') closeModal();
   });
 }
 
